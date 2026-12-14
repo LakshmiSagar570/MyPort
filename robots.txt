@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lakshmisagarseshadriportfolio.vercel.app/sitemap.xml
+Sitemap: https://lakshmisagarportfolio.vercel.app/sitemap.xml
