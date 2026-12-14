@@ -939,7 +939,7 @@
         <div class="mb-12 reveal">
             <p class="eyebrow mb-3 text-gray-500 dark:text-gray-300">01 / SYSTEMS</p>
             <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">Selected Work</h2>
-            <p class="text-base mt-4 text-gray-600 dark:text-gray-300 max-w-2xl">Two systems worth opening, then five more at a line each.</p>
+            <p class="text-base mt-4 text-gray-600 dark:text-gray-300 max-w-2xl">Two systems worth opening, then six more at a line each.</p>
         </div>
 
         <!-- FEATURE 1 -->
@@ -1019,59 +1019,80 @@
         </a>
 
         <!-- FEATURE 2 -->
-        <a href="https://assumption-x.vercel.app/" target="_blank" class="glass-panel block p-6 md:p-10 mb-12 hover-target reveal group">
+        <div class="glass-panel block p-6 md:p-10 mb-12 reveal group">
             <div class="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
                 <div class="xl:col-span-5">
-                    <p class="eyebrow text-amber-600 dark:text-amber-400 mb-3">Featured · Deployed app</p>
-                    <h3 class="font-display text-2xl md:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight">AssumptionX: blind-spot detector for plans</h3>
-                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-6">Give it a plan and it returns the assumptions you did not examine, from four angles: investor, devil's advocate, psychologist and lawyer. Every finding carries a severity and a concrete fix.</p>
+                    <p class="eyebrow text-amber-600 dark:text-amber-400 mb-3">Featured · Work in progress</p>
+                    <h3 class="font-display text-2xl md:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight">Qwen3-4B finance assistant: SFT, eval, local GGUF</h3>
+                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-6">A 4B chat model taught to write finance explanations rather than one-word labels: 4-bit QLoRA supervised tuning on a finance instruction mix, a rubric comparison against the base model on held-out prompts, then merged, quantised to Q4_K_M and run on a laptop with no GPU.</p>
                     <dl class="grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-white/10 pt-5">
-                        <div><dt class="eyebrow text-gray-500 dark:text-gray-300 mb-1">Per analysis</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">4 angles</dd></div>
-                        <div><dt class="eyebrow text-gray-500 dark:text-gray-300 mb-1">Findings each</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">3 to 5</dd></div>
-                        <div><dt class="eyebrow text-gray-500 dark:text-gray-300 mb-1">Model failover</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">5 deep</dd></div>
-                        <div><dt class="eyebrow text-gray-500 dark:text-gray-300 mb-1">Daily cap, per user</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">10</dd></div>
+                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Base model</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">Qwen3-4B</dd></div>
+                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Training mix</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">~3,000</dd></div>
+                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Held-out eval</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">48 prompts</dd></div>
+                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Local footprint</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">~2.5 GB</dd></div>
                     </dl>
-                    <p class="text-sm mt-5 text-gray-600 dark:text-gray-300">Next.js · TypeScript · Clerk · Supabase · OpenRouter</p>
-                    <span class="inline-block mt-4 text-sm font-mono text-amber-600 dark:text-amber-400 group-hover:underline">Open the live app →</span>
+                    <p class="text-sm mt-5 text-gray-600 dark:text-gray-300">QLoRA · PEFT and TRL · llama.cpp · free Colab T4</p>
+                    <p class="text-sm mt-4 text-gray-600 dark:text-gray-300">Status: v2 is trained and under evaluation. On the first rubric pass the tuned model did not beat the base model, so there is no benchmark claim here yet. Results and the next run follow.</p>
                 </div>
                 <div class="xl:col-span-7">
                     <div class="rounded-lg border border-gray-200 dark:border-white/10 bg-white/60 dark:bg-black/30 p-3 md:p-6 overflow-x-auto"><div class="min-w-[620px]">
-                        <svg viewBox="0 0 720 396" width="100%" height="auto" role="img" aria-label="AssumptionX request path: auth, rate limit, model failover, structured output, history" xmlns="http://www.w3.org/2000/svg">
+                        <svg viewBox="0 0 720 220" width="100%" height="auto" role="img" aria-label="Qwen3-4B finance assistant pipeline: data, SFT, held-out eval, quantise, run locally" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="rgba(255,255,255,0.5)"/></marker></defs>
-    <rect x="80" y="20" width="560" height="46" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-    <text x="360.0" y="40.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">Idea text</text>
-    <text x="360.0" y="56.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">one paragraph from the user</text>
-    <rect x="80" y="84" width="560" height="46" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-    <text x="360.0" y="104.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">Clerk session</text>
-    <text x="360.0" y="120.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">user id attached to every request</text>
-    <line x1="360.0" y1="66" x2="84.0" y2="84" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
-    <rect x="80" y="148" width="560" height="46" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-    <text x="360.0" y="168.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">Rate check</text>
-    <text x="360.0" y="184.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">10 analyses per user per day, counted in Supabase</text>
-    <line x1="360.0" y1="130" x2="148.0" y2="148" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
-    <rect x="80" y="212" width="560" height="46" rx="6" fill="rgba(232,184,109,0.08)" stroke="#e8b86d" stroke-width="1"/>
-    <text x="360.0" y="232.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e8b86d">OpenRouter chain</text>
-    <text x="360.0" y="248.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">first that answers · llama-3.3-70b → 3.1-8b → mistral-7b → gemma-3-4b</text>
-    <line x1="360.0" y1="194" x2="212.0" y2="212" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
-    <rect x="80" y="276" width="560" height="46" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-    <text x="360.0" y="296.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">Structured JSON</text>
-    <text x="360.0" y="312.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">4 perspectives × 3–5 blind spots, verdict, risk, fatal flaws</text>
-    <line x1="360.0" y1="258" x2="276.0" y2="276" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
-    <rect x="80" y="340" width="560" height="46" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-    <text x="360.0" y="360.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">Supabase · /api/history</text>
-    <text x="360.0" y="376.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">saved analyses, listed per user</text>
-    <line x1="360.0" y1="322" x2="340.0" y2="340" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
-    
+    <rect x="12" y="24" width="104" height="58" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="64.0" y="50.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">Licence check</text>
+    <text x="64.0" y="66.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">HF dataset cards</text>
+    <rect x="130" y="24" width="104" height="58" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="182.0" y="50.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">~3,000 examples</text>
+    <text x="182.0" y="66.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">finance mix</text>
+    <line x1="116" y1="53.0" x2="130" y2="53.0" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
+    <rect x="248" y="24" width="104" height="58" rx="6" fill="rgba(232,184,109,0.08)" stroke="#e8b86d" stroke-width="1"/>
+    <text x="300.0" y="50.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e8b86d">QLoRA SFT</text>
+    <text x="300.0" y="66.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">r=16 · 1 epoch</text>
+    <line x1="234" y1="53.0" x2="248" y2="53.0" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
+    <rect x="366" y="24" width="104" height="58" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="418.0" y="50.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">Held-out eval</text>
+    <text x="418.0" y="66.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">48 prompts</text>
+    <line x1="352" y1="53.0" x2="366" y2="53.0" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
+    <rect x="484" y="24" width="104" height="58" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="536.0" y="50.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">GGUF Q4_K_M</text>
+    <text x="536.0" y="66.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">merged · quantised</text>
+    <line x1="470" y1="53.0" x2="484" y2="53.0" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
+    <rect x="602" y="24" width="104" height="58" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="654.0" y="50.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e6e8ec">Runs on CPU</text>
+    <text x="654.0" y="66.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">16 GB · no GPU</text>
+    <line x1="588" y1="53.0" x2="602" y2="53.0" stroke="rgba(255,255,255,0.38)" stroke-width="1" marker-end="url(#ah)"/>
+    <rect x="12" y="120" width="694" height="86" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+    <text x="24" y="142" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">Judge: the base model with the adapter switched off, 1–5 on four criteria</text>
+    <rect x="24" y="154" width="120" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="84.0" y="176.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e6e8ec">accuracy</text>
+    <rect x="156" y="154" width="120" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="216.0" y="176.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e6e8ec">reasoning</text>
+    <rect x="288" y="154" width="120" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="348.0" y="176.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e6e8ec">clarity</text>
+    <rect x="420" y="154" width="120" height="36" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text x="480.0" y="176.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#e6e8ec">no advice</text>
+    <text x="560" y="142" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">plus rule checks:</text>
+    <text x="560" y="164" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">no buy/sell call,</text>
+    <text x="560" y="180" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#a3a9b4">no empty or looping answer</text>
+    <text x="24" y="202" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9" fill="#8b909a">training: Qwen3-4B-Instruct-2507, 4-bit NF4, LoRA r=16 alpha=32, fp16 on a free Colab T4</text>
 </svg>
                     </div></div>
                 </div>
             </div>
-        </a>
+        </div>
 
         <!-- THE REST -->
         <div class="reveal">
             <p class="eyebrow mb-2 text-gray-500 dark:text-gray-300">Also built</p>
             <ul class="border-t border-gray-200 dark:border-white/10">
+
+                <li class="border-b border-gray-200 dark:border-white/10 group">
+                    <a href="https://assumption-x.vercel.app/" target="_blank" class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-6 py-5 hover-target">
+                        <span class="font-display font-bold text-lg text-gray-900 dark:text-white md:w-56 md:shrink-0">AssumptionX</span>
+                        <span class="text-sm md:text-base text-gray-700 dark:text-gray-300 md:flex-1">Blind-spot detector for plans: four AI perspectives, each finding with a severity and a fix.</span>
+                        <span class="text-xs font-mono text-gray-500 dark:text-gray-400 md:text-right md:w-64 md:shrink-0">Next.js · Clerk · Supabase<span class="md:opacity-0 md:group-hover:opacity-100 transition-opacity text-amber-600 dark:text-amber-400"> · live app ↗</span></span>
+                    </a>
+                </li>
 
                 <li class="border-b border-gray-200 dark:border-white/10 group">
                     <div class="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-6 py-5">
@@ -1838,4 +1859,4 @@ if (contactForm) {
 }
 </script>
 </body>
-                                                                      </html>
+    </html>
