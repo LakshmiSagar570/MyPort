@@ -11,6 +11,7 @@
     <meta name="author" content="Lakshmi Sagar Seshadri">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://lakshmisagarportfolio.vercel.app/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050505'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' fill='%23e8b86d' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
 
     
     <!-- ====== OPEN GRAPH (LinkedIn, WhatsApp, Discord previews) ====== -->
@@ -966,7 +967,7 @@
                 </div>
             </a>
 
-            <a href="https://github.com/LakshmiSagar570/vLLM-Core-Custom-LLM-Serving-Engine-with-PagedAttention-Autonomous-ReAct-Scheduling" target="_blank" class="glass-panel md:col-span-4 p-8 md:p-10 hover-target reveal delay-100 flex flex-col justify-between group block">
+            <div class="glass-panel md:col-span-4 p-8 md:p-10 hover-target reveal delay-100 flex flex-col justify-between group block">
                 <div class="relative z-10 h-full flex flex-col justify-between">
                     <div class="mb-8"><span class="px-3 py-1 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-mono uppercase tracking-widest text-gray-600 dark:text-gray-300 rounded">Architecture</span></div>
                     <div>
@@ -979,7 +980,7 @@
                         </div>
                     </div>
                 </div>
-            </a>
+            </div>
 
             <div class="glass-panel md:col-span-4 p-8 md:p-10 hover-target reveal flex flex-col justify-between group block">
                 <div class="relative z-10 h-full flex flex-col justify-between">
@@ -1258,7 +1259,7 @@
                 <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">Awards & Recognitions</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                 <div class="glass-panel p-7 reveal group hover-target">
                     <div class="relative z-10">
@@ -1300,18 +1301,6 @@
                     </div>
                 </div>
 
-                <div class="glass-panel p-7 reveal delay-100 group hover-target">
-                    <div class="relative z-10">
-                        <div class="flex items-start gap-4 mb-4">
-                            <div class="w-12 h-12 rounded-lg bg-rose-400/10 border border-rose-400/20 flex items-center justify-center text-xl flex-shrink-0">🌊</div>
-                            <div>
-                                <h4 class="font-display font-bold text-gray-900 dark:text-white leading-tight">DisasterMesh</h4>
-                                <p class="text-xs font-mono text-rose-600 dark:text-rose-400 mt-1">Hackathon · Disaster Response</p>
-                            </div>
-                        </div>
-                        <p class="text-sm text-gray-600 dark:text-gray-400 font-light">Developed DisasterMesh — a mesh-network-based disaster response coordination system for offline connectivity scenarios.</p>
-                    </div>
-                </div>
 
 
             </div>
@@ -1347,6 +1336,7 @@
 
                 <div class="reveal delay-200">
                     <form id="contact-form" class="glass-panel p-8 md:p-10 flex flex-col gap-6 w-full">
+                        <div id="contact-fields" class="flex flex-col gap-6">
                         <h3 class="font-display text-2xl font-bold text-gray-900 dark:text-white mb-2">Send a Message</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="flex flex-col gap-2">
@@ -1369,6 +1359,15 @@
                         <button type="submit" class="mt-4 px-6 py-4 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white hover:bg-gray-900 hover:text-white dark:hover:bg-amber-400 dark:hover:text-black transition-colors font-mono text-sm font-bold tracking-widest hover-target rounded uppercase">
                             Submit Message
                         </button>
+                        </div>
+                        <div id="contact-sent" class="flex-col gap-5" style="display:none">
+                            <h3 class="font-display text-2xl font-bold text-gray-900 dark:text-white">Draft ready</h3>
+                            <p class="text-sm text-gray-700 dark:text-gray-400 font-light">Your mail app should have opened with your name, address and message already in it. Send it from there and it comes to me directly.</p>
+                            <p class="text-sm text-gray-700 dark:text-gray-400 font-light">Nothing opened? The draft is in the link below, or write to the address yourself.</p>
+                            <a id="contact-reopen" href="mailto:lakshmisagar918@gmail.com" class="px-6 py-4 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-center hover-target rounded font-mono text-sm font-bold tracking-widest">OPEN THE DRAFT AGAIN</a>
+                            <button type="button" id="contact-copy" class="px-6 py-4 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors font-mono text-sm font-bold tracking-widest hover-target rounded">COPY MY EMAIL ADDRESS</button>
+                            <p id="contact-copy-note" class="text-xs font-mono text-gray-500 dark:text-gray-500"></p>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -1716,14 +1715,40 @@ document.addEventListener('keydown', e => {
 // ====================== CONTACT FORM ======================
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
+    const fields = document.getElementById('contact-fields');
+    const sent = document.getElementById('contact-sent');
+    const reopen = document.getElementById('contact-reopen');
+    const copyBtn = document.getElementById('contact-copy');
+    const copyNote = document.getElementById('contact-copy-note');
+    const CONTACT_EMAIL = 'lakshmisagar918@gmail.com';
+
     contactForm.addEventListener('submit', e => {
         e.preventDefault();
-        const f = contactForm;
-        const subject = encodeURIComponent('[Portfolio] ' + f.Subject.value);
-        const body = encodeURIComponent(f.Message.value + '\n\n- ' + f.Name.value + ' (' + f.Email.value + ')');
-        window.location.href = 'mailto:lakshmisagar918@gmail.com?subject=' + subject + '&body=' + body;
+        const name = contactForm.Name.value.trim();
+        const email = contactForm.Email.value.trim();
+        const subject = contactForm.Subject.value.trim();
+        const message = contactForm.Message.value.trim();
+        const mailto = 'mailto:' + CONTACT_EMAIL
+            + '?subject=' + encodeURIComponent('[Portfolio] ' + (subject || 'Message from ' + name))
+            + '&body=' + encodeURIComponent(message + '\n\n- ' + name + '\n' + email);
+        reopen.href = mailto;
+        setTimeout(() => {
+            fields.style.display = 'none';
+            sent.style.display = 'flex';
+        }, 400);
+        window.location.href = mailto;
+    });
+
+    copyBtn.addEventListener('click', () => {
+        const done = () => { copyNote.textContent = 'Copied ' + CONTACT_EMAIL + ' to your clipboard.'; };
+        const failed = () => { copyNote.textContent = 'Copy blocked by the browser. The address is ' + CONTACT_EMAIL + '.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(CONTACT_EMAIL).then(done).catch(failed);
+        } else {
+            failed();
+        }
     });
 }
 </script>
 </body>
-                                    </html>
+</html>
