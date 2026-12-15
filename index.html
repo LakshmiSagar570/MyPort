@@ -1422,6 +1422,7 @@
                         <div id="contact-fields" class="flex flex-col gap-6">
                         <input type="hidden" name="access_key" value="74b9eb95-621a-4b6a-bdf3-34f142440326">
                         <input type="hidden" name="subject" id="contact-subject-field" value="Portfolio contact form">
+                        <input type="hidden" name="redirect" value="https://lakshmisagarportfolio.vercel.app/?sent=1">
                         <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
                         <h3 class="font-display text-2xl font-bold text-gray-900 dark:text-white mb-2">Send a Message</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1445,6 +1446,7 @@
                         <button type="submit" class="mt-4 px-6 py-4 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white hover:bg-gray-900 hover:text-white dark:hover:bg-amber-400 dark:hover:text-black transition-colors font-mono text-sm font-bold tracking-widest hover-target rounded uppercase">
                             Submit Message
                         </button>
+                        <p class="text-xs text-gray-600 dark:text-gray-400 text-center">If the form does not go through, write to <a href="mailto:lakshmisagar918@gmail.com" class="text-amber-600 dark:text-amber-400 underline">lakshmisagar918@gmail.com</a>.</p>
                         </div>
                         <div id="contact-sent" class="flex-col gap-5" style="display:none">
                             <h3 class="font-display text-2xl font-bold text-gray-900 dark:text-white">Message sent</h3>
@@ -1453,12 +1455,7 @@
                             <button type="button" id="contact-copy" class="px-6 py-4 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors font-mono text-sm font-bold tracking-widest hover-target rounded">COPY MY EMAIL ADDRESS</button>
                             <p id="contact-copy-note" class="text-xs font-mono text-gray-500 dark:text-gray-400"></p>
                         </div>
-                        <div id="contact-error" class="flex-col gap-4" style="display:none">
-                            <h3 class="font-display text-2xl font-bold text-gray-900 dark:text-white">That did not send</h3>
-                            <p class="text-sm text-gray-700 dark:text-gray-300">Something went wrong on the way. Nothing has reached me yet.</p>
-                            <p class="text-sm text-gray-700 dark:text-gray-300">Write to <a href="mailto:lakshmisagar918@gmail.com" class="text-amber-600 dark:text-amber-400 underline">lakshmisagar918@gmail.com</a> and it comes to the same place.</p>
-                            <button type="button" id="contact-retry" class="px-6 py-4 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors font-mono text-sm font-bold tracking-widest hover-target rounded">TRY AGAIN</button>
-                        </div>
+
                     </form>
                 </div>
             </div>
@@ -1812,41 +1809,23 @@ if (contactForm) {
     const copyNote = document.getElementById('contact-copy-note');
     const CONTACT_EMAIL = 'lakshmisagar918@gmail.com';
 
-    const errBox = document.getElementById('contact-error');
-    const retry = document.getElementById('contact-retry');
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
     const subjectField = document.getElementById('contact-subject-field');
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
 
-    contactForm.addEventListener('submit', async e => {
-        e.preventDefault();
+    // the browser posts the form itself; we only fill in a readable subject first
+    contactForm.addEventListener('submit', () => {
         const subj = contactForm.Subject.value.trim();
-        subjectField.value = '[Portfolio] ' + (subj || 'Message from ' + contactForm.Name.value.trim());
-        submitBtn.disabled = true;
+        const name = contactForm.Name.value.trim();
+        subjectField.value = '[Portfolio] ' + (subj || 'Message from ' + name);
         submitBtn.textContent = 'Sending...';
-        errBox.style.display = 'none';
-        try {
-            const res = await fetch(contactForm.action, {
-                method: 'POST',
-                body: new FormData(contactForm),
-                headers: { 'Accept': 'application/json' }
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok || data.success !== true) throw new Error(data.message || 'send failed');
-            fields.style.display = 'none';
-            errBox.style.display = 'none';
-            sent.style.display = 'flex';
-        } catch (err) {
-            errBox.style.display = 'flex';
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Submit Message';
-        }
     });
 
-    retry.addEventListener('click', () => {
-        errBox.style.display = 'none';
-        fields.style.display = 'flex';
-    });
+    // returning from the form backend means it accepted the message
+    if (new URLSearchParams(window.location.search).get('sent') === '1') {
+        fields.style.display = 'none';
+        sent.style.display = 'flex';
+        contactForm.scrollIntoView({ block: 'center' });
+    }
 
     copyBtn.addEventListener('click', () => {
         const done = () => { copyNote.textContent = 'Copied ' + CONTACT_EMAIL + ' to your clipboard.'; };
