@@ -56,10 +56,17 @@ jobs:
           if [ -f og-image.b64 ]; then base64 -d og-image.b64 > og-image.jpg; fi
           ls -l og-image.jpg || true
 
+      - name: Remove one off build files
+        run: |
+          set -eux
+          git rm -f 18-favicon-32x32.png || true
+          git rm -f og-image.b64 || true
+          git rm -f .github/workflows/build-icons.yml || true
+
       - name: Commit the icons
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Build favicon set and app icons from the GitHub avatar" || echo "nothing to commit"
+          git commit -m "Build icons from the GitHub avatar and remove the one off build files" || echo "nothing to commit"
           git push
