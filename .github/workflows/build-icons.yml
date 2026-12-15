@@ -1,0 +1,44 @@
+name: Build site icons
+
+on:
+  push:
+    paths:
+      - '.github/workflows/build-icons.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build icons from the GitHub avatar
+        run: |
+          set -e
+          curl -sSL -o /tmp/avatar.jpg "https://github.com/LakshmiSagar570.png?size=640"
+          W=$(identify -format '%w' /tmp/avatar.jpg)
+          S=$(( W * 60 / 100 ))
+          convert /tmp/avatar.jpg -gravity center -crop ${S}x${S}+0+0 +repage /tmp/base.png
+          convert /tmp/base.png -resize 512x512 -unsharp 0x1+0.5+0 /tmp/i-512.png
+          convert /tmp/base.png -resize 192x192 -unsharp 0x1+0.5+0 /tmp/i-192.png
+          convert /tmp/base.png -resize 180x180 -unsharp 0x1+0.5+0 /tmp/i-180.png
+          convert /tmp/base.png -resize 48x48 /tmp/i-48.png
+          convert /tmp/base.png -resize 32x32 /tmp/i-32.png
+          convert /tmp/base.png -resize 16x16 /tmp/i-16.png
+          cp /tmp/i-512.png icon-512.png
+          cp /tmp/i-192.png icon-192.png
+          cp /tmp/i-180.png apple-touch-icon.png
+          cp /tmp/i-32.png favicon-32x32.png
+          convert /tmp/i-16.png /tmp/i-32.png /tmp/i-48.png favicon.ico
+          identify icon-512.png icon-192.png apple-touch-icon.png favicon-32x32.png favicon.ico
+
+      - name: Commit the icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Build favicon set and app icons from the GitHub avatar" || echo "nothing to commit"
+          git push
