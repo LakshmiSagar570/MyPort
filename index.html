@@ -1019,15 +1019,14 @@
                 <div class="xl:col-span-5 order-1 xl:order-2">
                     <p class="eyebrow text-amber-600 dark:text-amber-400 mb-3">Featured · Neural network</p>
                     <h3 class="font-display text-2xl md:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight">LFAN: lightweight ×4 super-resolution</h3>
-                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-6">A CNN trained from scratch on DIV2K. It predicts only the difference from a bicubic upscale, so the capacity goes on edges and texture instead of rebuilding structure the filter already gets.</p>
+                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-6">A small network that sharpens an image to four times its size. It learns only the detail a plain bicubic resize misses, so 731,868 parameters are enough to beat bicubic on DIV2K.</p>
                     <dl class="grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-white/10 pt-5">
                         <div><dt class="eyebrow text-gray-500 dark:text-gray-300 mb-1">PSNR vs bicubic</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">+0.855 dB</dd></div>
-                        <div><dt class="eyebrow text-gray-500 dark:text-gray-300 mb-1">Images improved</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">100 / 100</dd></div>
                         <div><dt class="eyebrow text-gray-500 dark:text-gray-300 mb-1">Parameters</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">731,868</dd></div>
                         <div><dt class="eyebrow text-gray-500 dark:text-gray-300 mb-1">Inference, T4</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">78 ms</dd></div>
+                        <div><dt class="eyebrow text-gray-500 dark:text-gray-300 mb-1">Built with</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">PyTorch</dd></div>
                     </dl>
-                    <p class="text-sm mt-5 text-gray-600 dark:text-gray-300">PyTorch · DIV2K · 8 distillation blocks · Channel attention</p>
-                    <span class="inline-block mt-4 text-sm font-mono text-amber-600 dark:text-amber-400 group-hover:underline">Read the code and results →</span>
+                    <span class="inline-block mt-5 text-sm font-mono text-amber-600 dark:text-amber-400 group-hover:underline">Read the code and results →</span>
                 </div>
             </div>
         </a>
@@ -1036,23 +1035,21 @@
         <div class="glass-panel block p-6 md:p-10 mb-12 reveal group">
             <div class="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-start">
                 <div class="xl:col-span-7">
-                    <p class="eyebrow text-amber-600 dark:text-amber-400 mb-3">Featured · LLM systems · measured on a T4</p>
+                    <p class="eyebrow text-amber-600 dark:text-amber-400 mb-3">Featured · LLM systems · trained on a T4</p>
                     <h3 class="font-display text-2xl md:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight">Geospatial question answering: plain English to PostGIS</h3>
-                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-5">Ask a spatial question in plain English and the answer comes from a real spatial database rather than from the model's memory. The model never writes SQL directly: it emits a small plan DSL, the plan is validated against a schema, and only then does it compile to PostGIS.</p>
-                    <p class="font-mono text-sm md:text-base text-gray-700 dark:text-gray-300 mb-6">question &nbsp;→&nbsp; plan DSL &nbsp;→&nbsp; validate &nbsp;→&nbsp; PostGIS SQL</p>
-                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">A 1.5B model fine-tuned with LoRA learns the DSL from 2,400 question-to-plan pairs over 24 generated schemas, then answers on six schemas it never saw. Untuned it scores 0%: on the trained phrasings it writes JSON 96.7% of the time, in its own invented shape. Tuned, 360 of 360 return the gold result set when asked as trained, 359 of 360 on phrasings that never appear in training, and 360 of 360 on a second, terser phrasing set written after the first one saturated. That last 100% is robustness to paraphrase, not understanding.</p>
-                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed mt-4">Plan shapes absent from training are the harder test, and there it drops: 116 of 360, 32.2%. It loses an attribute condition when a spatial condition is also present, and sorts descending when asked for ascending. What moved that number was phrasing diversity in training rather than more parameters: a larger-rank run (LoRA r32, alpha 64) takes every phrasing set to 100% and scores 20.0% on the same 360 shapes.</p>
-                    <p class="text-sm mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">Scored by exact result-set equivalence against a gold query, not by string match on SQL, and that scorer is an upper bound on plan correctness rather than proof: a single wrong field in a plan still returns the gold rows 30.3% of the time on the phrasing sets (265 of 874 mutations) and 36.9% on the unseen plan shapes (529 of 1435). No predictions are involved, only gold plans mutated on purpose, so this is not a model error rate.</p>
-                    <p class="text-sm mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">Two limits stay on the card: the data and questions are synthetic from a fixed grammar, and the SQL is PostGIS-shaped but ran in SQLite with Shapely behind the ST_ functions, not on a PostGIS server. The untuned model was measured on the trained-phrasings, unseen-phrasings and unseen-plan-shapes sets, 0 of 360 exact on each. One case was never run at all, the untuned model on the terser phrasing set, so no base figure is claimed there. So this is command of the DSL on new schemas and new wordings, not geospatial English.</p>
+                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-5">Ask a spatial question in plain English and the answer comes from a spatial database, not from the model's memory. The model writes a short plan instead of SQL, the plan is checked against the schema, and only then does it compile to a query.</p>
+                    <p class="font-mono text-sm md:text-base text-gray-700 dark:text-gray-300 mb-6">question &nbsp;→&nbsp; plan &nbsp;→&nbsp; check &nbsp;→&nbsp; PostGIS SQL</p>
+                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed">On 360 questions over six schemas it never trained on, the tuned model gets every decision in the plan right on 356 of them, 98.9%, against 0 for the untuned model.</p>
+                    <p class="text-base text-gray-700 dark:text-gray-300 leading-relaxed mt-4">The first version scored 360 of 360 until every question was reworded and it fell to 253, so the perfect score was the model recognising its own training template. This one is trained and tested on different schemas, with no question worded like a training question.</p>
+                    <p class="text-sm mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">Limits: one synthetic world, one seed, and the queries run on SQLite with Shapely behind the spatial functions rather than on a PostGIS server.</p>
                 </div>
                 <div class="xl:col-span-5">
                     <dl class="grid grid-cols-1 gap-4 border-t border-gray-200 dark:border-white/10 pt-5">
-                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Exact result set · trained phrasings</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">360 / 360 · 100%</dd></div>
-                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Exact result set · unseen phrasings</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">359 / 360 · 99.7%</dd></div>
-                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Exact result set · unseen plan shapes</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">116 / 360 · 32.2%</dd></div>
-                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Base model, untuned, three sets</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">0%</dd></div>
+                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Held-out questions, every decision right</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">356 / 360</dd></div>
+                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Questions with a plan structure new to it</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">262 / 264</dd></div>
+                        <div><dt class="eyebrow text-gray-500 dark:text-gray-400 mb-1">Untuned base model</dt><dd class="font-mono text-lg font-bold text-gray-900 dark:text-white">0 / 360</dd></div>
                     </dl>
-                    <p class="text-sm mt-5 text-gray-600 dark:text-gray-300">Qwen2.5-1.5B-Instruct · LoRA r16, alpha 32 · 12 phrasings per template · 2 epochs · 24.6 min on a T4</p>
+                    <p class="text-sm mt-5 text-gray-600 dark:text-gray-300">Qwen2.5-1.5B-Instruct · LoRA, 5,019 questions, 47 min on a T4 · scored decision by decision, not on the SQL text · the base model's 0 is a formatting failure, not a reasoning one</p>
                 </div>
             </div>
         </div>
@@ -1389,7 +1386,7 @@
                                 <p class="text-xs font-mono text-purple-600 dark:text-purple-400 mt-1">Super-Resolution · DIV2K</p>
                             </div>
                         </div>
-                        <p class="text-sm text-gray-600 dark:text-gray-300">Achieved 29.09 dB PSNR / 0.806 SSIM on DIV2K with only 731K parameters. Improved 100/100 test images over bicubic.</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">Achieved 29.09 dB PSNR / 0.806 SSIM on DIV2K with only 731K parameters.</p>
                     </div>
                 </div>
 
